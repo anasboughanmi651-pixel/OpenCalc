@@ -14,8 +14,14 @@ jobs:
 
       - name: Unzip project if uploaded as zip
         run: |
-          if [ -f OpenCalc-main.zip ]; then
-            unzip -q -o OpenCalc-main.zip
+          COUNT=$(ls -1 *.zip 2>/dev/null | wc -l)
+          if [ "$COUNT" -gt 1 ]; then
+            echo "More than one zip in the repo root. Delete the old one:"
+            ls -1 *.zip
+            exit 1
+          fi
+          if [ "$COUNT" -eq 1 ]; then
+            unzip -q -o ./*.zip
           fi
 
       - name: Locate project folder
